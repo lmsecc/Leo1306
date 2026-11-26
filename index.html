@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platina Extintores</title>
+  <!-- Conecta o arquivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO + MENU -->
+  <header class="header">
+    <a href="#inicio" class="logo">🧯 Platina <span>Extintores</span></a>
+    <button id="menuBtn" class="menu-btn" aria-label="Abrir menu">☰</button>
+    <nav id="menu" class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#agendar">Agendar serviço</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- APRESENTAÇÃO -->
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <h1>Proteção contra incêndio em que você pode confiar</h1>
+        <p>Venda de extintores, recarga, teste hidrostático e manutenção para empresas, condomínios e residências.</p>
+        <a href="#produtos" class="btn">Escolher produtos</a>
+        <a href="#agendar" class="btn btn-outline">Agendar serviço</a>
+      </div>
+      <div class="hero-art">🧯</div>
+    </section>
+
+    <!-- SEÇÃO 1: PRODUTOS + PEDIDO -->
+    <section id="produtos" class="section">
+      <h2>Nossos produtos e serviços</h2>
+      <div class="filters" id="filters">
+        <button class="filter active" data-cat="todos">Todos</button>
+        <button class="filter" data-cat="extintores">Extintores</button>
+        <button class="filter" data-cat="servicos">Serviços</button>
+      </div>
+      <div class="shop">
+        <div id="productGrid" class="grid"></div>
+
+        <aside class="cart">
+          <h3>🛒 Seu pedido</h3>
+          <div id="cartItems"></div>
+          <p class="total">Total: <strong id="cartTotal">R$ 0,00</strong></p>
+          <input type="text" id="cartName" placeholder="Seu nome" autocomplete="name">
+          <input type="tel" id="cartPhone" placeholder="Telefone com DDD" autocomplete="tel">
+          <label class="check"><input type="checkbox" id="isCompany"> Nota fiscal para empresa (CNPJ)</label>
+          <textarea id="companyInfo" rows="2" placeholder="CNPJ e razão social" hidden></textarea>
+          <button id="checkoutBtn" class="btn full">Finalizar pedido</button>
+          <button id="clearBtn" class="btn btn-outline full">Esvaziar</button>
+          <p id="cartMsg" class="msg" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: CALCULADORA -->
+    <section id="calculadora" class="section alt">
+      <h2>Quantos extintores eu preciso?</h2>
+      <div class="card form">
+        <label>Área do local (m²)
+          <input type="number" id="calcArea" min="1" max="100000" value="200">
+        </label>
+        <label>Tipo de local
+          <!-- value = quantos m² cada extintor cobre (estimativa, ajuste se quiser) -->
+          <select id="calcRisk">
+            <option value="500">Risco baixo (escritório, residência)</option>
+            <option value="250">Risco médio (comércio, oficina leve)</option>
+            <option value="150">Risco alto (depósito, indústria)</option>
+          </select>
+        </label>
+        <button id="calcBtn" class="btn">Calcular</button>
+        <div id="calcResult" class="result" role="status"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: AGENDAMENTO -->
+    <section id="agendar" class="section">
+      <h2>Agende seu serviço</h2>
+      <div class="two-col">
+        <form id="eventForm" class="card form" novalidate>
+          <label>Seu nome <input type="text" id="evName"><small class="err"></small></label>
+          <label>Telefone (com DDD) <input type="tel" id="evPhone" placeholder="(21) 99999-9999"><small class="err"></small></label>
+          <label>Data do serviço <input type="date" id="evDate"><small class="err"></small></label>
+          <label>Quantidade de extintores <input type="number" id="evQty" min="1"><small class="err"></small></label>
+          <label>Empresa ou endereço do local <input type="text" id="evPlace" placeholder="Ex.: Condomínio Sol, Rua das Flores, 10"><small class="err"></small></label>
+          <fieldset>
+            <legend>Qual serviço você precisa?</legend>
+            <div id="evServices"></div>
+            <small class="err" id="itemsErr"></small>
+          </fieldset>
+          <button type="submit" class="btn">Agendar serviço</button>
+          <p id="formMsg" class="msg" role="status"></p>
+        </form>
+
+        <div class="card">
+          <h3>📅 Seus agendamentos</h3>
+          <p class="hint">Mostra só os agendamentos feitos neste navegador.</p>
+          <ul id="eventList" class="events"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ (troque pelos dados reais da empresa) -->
+  <footer id="contato" class="footer">
+    <p><strong>Platina Extintores</strong></p>
+    <p>📍 Seu endereço aqui · 📞 (00) 00000-0000 · ✉️ contato@seudominio.com.br</p>
+    <p>🕒 Seu horário de atendimento aqui</p>
+    <button id="topBtn" class="btn btn-outline">Voltar ao topo ↑</button>
+    <small>© 2026 Platina Extintores. Todos os direitos reservados.</small>
+  </footer>
+
+  <!-- CHAT (conversa com o chatbot por setores do app.py) -->
+  <button id="chatToggle" class="chat-toggle" aria-label="Abrir chat">💬</button>
+  <div id="chatBox" class="chat" hidden>
+    <div class="chat-head"><span id="chatTitle">Fale com a Platina 🧯</span> <button id="chatClose" aria-label="Fechar">✕</button></div>
+    <div id="chatMsgs" class="chat-msgs"></div>
+    <div class="quick" id="quick">
+      <button>Prazo de recarga</button><button>Estoque</button><button>Preços</button><button>Pagamento</button>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <input type="text" id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off">
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <!-- Conecta o arquivo de JavaScript (no final, depois do HTML) -->
+  <script src="script.js"></script>
+</body>
+</html>
