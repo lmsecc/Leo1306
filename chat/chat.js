@@ -11,7 +11,7 @@ let conversa;
 let carregado = false;
 let appCheck;
 const botao = document.createElement("button");
-botao.id = "lumina-abrir";
+botao.id = "platina-abrir";
 botao.type = "button";
 botao.textContent = "Fale com a gente";
 botao.setAttribute("aria-expanded", "false");
@@ -33,10 +33,10 @@ botao.addEventListener("click", async () => {
  return;
  } finally { botao.disabled = false; }
  }
- const janela = document.getElementById("lumina-chat");
+ const janela = document.getElementById("platina-chat");
  janela.hidden = !janela.hidden;
  botao.setAttribute("aria-expanded", String(!janela.hidden));
- if (!janela.hidden) document.getElementById("lumina-pergunta").focus();
+ if (!janela.hidden) document.getElementById("platina-pergunta").focus();
 });
 async function iniciarIA() {
  const { initializeApp } = await import(
@@ -64,7 +64,7 @@ async function iniciarIA() {
  const modelo = getGenerativeModel(ai, {
  model: "gemini-3.8-flash",
  systemInstruction: `
- Você é a Lumina Assistente, da loja Lumina Presentes.
+ Você é a Platina Assistente, da loja Platina Presentes.
  Seja simpática, educada e acolhedora.
  Responda em português do Brasil.
  Ajude a escolher perfumes, cosméticos e presentes.
@@ -80,11 +80,11 @@ async function iniciarIA() {
  return modelo.startChat();
 }
 function configurarChat() {
- const janela = document.getElementById("lumina-chat");
- const fechar = document.getElementById("lumina-fechar");
- const formulario = document.getElementById("lumina-formulario");
- const campo = document.getElementById("lumina-pergunta");
- const enviar = document.getElementById("lumina-enviar");
+ const janela = document.getElementById("platina-chat");
+ const fechar = document.getElementById("platina-fechar");
+ const formulario = document.getElementById("platina-formulario");
+ const campo = document.getElementById("platina-pergunta");
+ const enviar = document.getElementById("platina-enviar");
  fechar.addEventListener("click", () => {
  janela.hidden = true;
  botao.setAttribute("aria-expanded", "false");
@@ -106,22 +106,22 @@ function configurarChat() {
  carregando.textContent = resposta ||
  "Não consegui gerar uma resposta.";
  } catch (erro) {
- console.error("Erro na Lumina Assistente:", erro);
+ console.error("Erro na Platina Assistente:", erro);
  carregando.textContent = "Desculpe! Não consegui responder agora. " +
  "Tente novamente em alguns instantes.";
  } finally {
  enviar.disabled = false;
  campo.disabled = false;
- const mensagens = document.getElementById("lumina-mensagens");
+ const mensagens = document.getElementById("platina-mensagens");
  mensagens.scrollTop = mensagens.scrollHeight;
  if (!janela.hidden) campo.focus();
  }
  });
 }
 function adicionarMensagem(texto, tipo) {
- const mensagens = document.getElementById("lumina-mensagens");
+ const mensagens = document.getElementById("platina-mensagens");
  const mensagem = document.createElement("div");
- mensagem.className = `lumina-mensagem ${tipo}`;
+ mensagem.className = `platina-mensagem ${tipo}`;
  mensagem.textContent = texto;
  mensagens.appendChild(mensagem);
  mensagens.scrollTop = mensagens.scrollHeight;
