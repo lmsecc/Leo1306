@@ -1,12 +1,13 @@
 const firebaseConfig = {
- apiKey: "SUA_CHAVE_FIREBASE",
- authDomain: "SEU_PROJETO.firebaseapp.com",
- projectId: "SEU_PROJETO",
- storageBucket: "SEU_PROJETO.firebasestorage.app",
- messagingSenderId: "SEU_IDENTIFICADOR",
- appId: "SEU_APP_ID"
-};
-const chaveRecaptcha = "SUA_CHAVE_DE_SITE_RECAPTCHA";
+ apiKey: "AIzaSyCt2wDnk1xat3hc9aa41AmtF_2KSVB825E",
+    authDomain: "platina-extintores.firebaseapp.com",
+    projectId: "platina-extintores",
+    storageBucket: "platina-extintores.firebasestorage.app",
+    messagingSenderId: "196611881593",
+    appId: "1:196611881593:web:b19b93106935b8f94372a8"
+  };
+
+const chaveRecaptcha = "6LeCskguAAAAAOOmpkSJzehqSPY19hVBQLCNyRKv";
 let conversa;
 let carregado = false;
 let appCheck;
