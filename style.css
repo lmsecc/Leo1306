@@ -6,8 +6,8 @@ h1,h2,h3 { line-height:1.15; margin:0 0 .5em; }
 button, input, select, textarea { font:inherit; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline:3px solid var(--amarelo); outline-offset:2px; }
 
-/* Botões */
-/*.btn { display:inline-block; background:var(--vermelho); color:#fff; border:2px solid var(--vermelho); border-radius:6px; padding:10px 20px; font-weight:600; text-decoration:none; cursor:pointer; }
+ Botões */
+.btn { display:inline-block; background:var(--vermelho); color:#fff; border:2px solid var(--vermelho); border-radius:6px; padding:10px 20px; font-weight:600; text-decoration:none; cursor:pointer; }
 .btn:hover { background:var(--vermelho-esc); border-color:var(--vermelho-esc); }
 .btn-outline { background:transparent; color:var(--vermelho); }
 .btn-outline:hover { color:#fff; }
